@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الشركات - MIRHAL GO</title>
+
+```
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: '#5D5CDE',
+                    secondary: '#f8fafc'
+                },
+                fontFamily: {
+                    'arabic': ['Cairo', 'Arial', 'sans-serif']
+                }
+            }
+        },
+        darkMode: 'class'
+    }
+</script>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    .arabic { font-family: 'Cairo', Arial, sans-serif; }
+    .fade-in { animation: fadeIn 0.5s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .btn-bounce:active { transform: scale(0.95); }
+    
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #5D5CDE; border-radius: 3px; }
+    
+    .form-step { display: none; }
+    .form-step.active { display: block; }
+    
+    .step-indicator {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+    }
+    .step-indicator:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: 20px;
+        right: -50%;
+        width: 100%;
+        height: 2px;
+        background: #e5e7eb;
+        z-index: -1;
+    }
+    .step-indicator.completed::after {
+        background: #5D5CDE;
+    }
+    
+    .file-upload-area {
+        border: 2px dashed #d1d5db;
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .file-upload-area:hover {
+        border-color: #5D5CDE;
+        background: #f9fafb;
+    }
+    .file-uploaded {
+        border-color: #16a34a;
+        background: #f0fdf4;
+    }
+</style>
+```
+
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-all duration-300 arabic">
+
+```
+<!-- Header -->
+<header class="bg-white dark:bg-gray-800 shadow-lg sticky top-0 z-40">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center space-x-3 space-x-reverse">
+            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+                <i class="fas fa-route text-lg"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold text-primary">مرحال جو</h1>
+                <p class="text-xs text-gray-600 dark:text-gray-400">تسجيل الشركات</p>
+            </div>
+        </div>
+        
+        <button id="darkModeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+            <i class="fas fa-moon dark:hidden text-gray-600"></i>
+            <i class="fas fa-sun hidden dark:block text-gray-300"></i>
+        </button>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="container mx-auto px-4 py-6 pb-20">
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- Welcome Message -->
+        <div class="text-center mb-8 fade-in">
+            <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center text-green-600 dark:text-green-400 text-3xl mx-auto mb-4">
+                <i class="fas fa-handshake"></i>
+            </div>
+            <h2 class="text-3xl font-bold mb-2">انضم كشريك معنا</h2>
+            <p class="text-gray-600 dark:text-gray-400">سجل شركتك الآن وكن جزءاً من شبكة وسطاء مرحال</p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-4 px-4">
+                <div class="step-indicator active" data-step="1">
+                    <div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center text-sm font-semibold mb-2">1</div>
+                    <span class="text-xs">بيانات الشركة</span>
+                </div>
+                <div class="step-indicator" data-step="2">
+                    <div class="w-10 h-10 bg-gray-300 dark:bg-gray-600 text-gray-500 rounded-full flex items-center justify-center text-sm font-semibold mb-2">2</div>
+                    <span class="text-xs">الخدمات</span>
+                </div>
+                <div class="step-indicator" data-step="3">
+                    <div class="w-10 h-10 bg-gray-300 dark:bg-gray-600 text-gray-500 rounded-full flex items-center justify-center text-sm font-semibold mb-2">3</div>
+                    <span class="text-xs">المستندات</span>
+                </div>
+                <div class="step-indicator" data-step="4">
+                    <div class="w-10 h-10 bg-gray-300 dark:bg-gray-600 text-gray-500 rounded-full flex items-center justify-center text-sm font-semibold mb-2">4</div>
+                    <span class="text-xs">إنهاء</span>
+                </div>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                <div id="progressBar" class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 25%"></div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <form id="partnerForm" class="space-y-6">
+            
+            <!-- Step 1: Company Info -->
+            <div class="form-step active" data-step="1">
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                        <i class="fas fa-building text-primary"></i>
+                        بيانات الشركة
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">اسم الشركة *</label>
+                            <input id="companyName" type="text" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="أدخل اسم الشركة">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">الاسم الشخصي لممثل الشركة *</label>
+                            <input id="representativeName" type="text" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="أدخل اسم الممثل">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">رقم الهاتف *</label>
+                                <div class="flex gap-2">
+                                    <select id="phoneCode" class="w-24 p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent">
+                                        <option value="+20">+20</option>
+                                        <option value="+966">+966</option>
+                                        <option value="+971">+971</option>
+                                        <option value="+1">+1</option>
+                                        <option value="+44">+44</option>
+                                    </select>
+                                    <input id="phoneNumber" type="tel" required class="flex-1 p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="01xxxxxxxxx">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">رقم الواتساب *</label>
+                                <div class="flex gap-2">
+                                    <select id="whatsappCode" class="w-24 p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent">
+                                        <option value="+20">+20</option>
+                                        <option value="+966">+966</option>
+                                        <option value="+971">+971</option>
+                                        <option value="+1">+1</option>
+                                        <option value="+44">+44</option>
+                                    </select>
+                                    <input id="whatsappNumber" type="tel" required class="flex-1 p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="01xxxxxxxxx">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">المقر الرئيسي (عنوان تفصيلي) *</label>
+                            <textarea id="headquarterAddress" rows="3" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="المحافظة، المدينة، الشارع، رقم المبنى..."></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">النشاط الرئيسي *</label>
+                            <select id="mainActivity" onchange="handleActivityChange()" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">اختر النشاط</option>
+                                <option value="local">شحن محلي</option>
+                                <option value="international">شحن دولي</option>
+                                <option value="customs">تخليص جمركي</option>
+                                <option value="chinese">شحن من مواقع صينية</option>
+                                <option value="shein">شحن من شي إن</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+
+                        <div id="otherActivityDiv" class="hidden">
+                            <label class="block text-sm font-medium mb-2">حدد النشاط الآخر *</label>
+                            <input id="otherActivity" type="text" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="اذكر النشاط">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Services -->
+            <div class="form-step" data-step="2">
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                        <i class="fas fa-cogs text-primary"></i>
+                        خدمات الشركة
+                    </h3>
+                    
+                    <!-- Local Shipping Details -->
+                    <div id="localShippingDetails" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">المحافظات التي تخدمها الشركة *</label>
+                            <textarea id="governorates" rows="3" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="مثال: القاهرة، الجيزة، الإسكندرية..."></textarea>
+                            <p class="text-xs text-gray-500 mt-1">يمكنك ذكر أكثر من محافظة</p>
+                        </div>
+                    </div>
+
+                    <!-- International Shipping Details -->
+                    <div id="internationalShippingDetails" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-3">طرق الشحن المتوفرة * (يمكن اختيار أكثر من واحدة)</label>
+                            <div class="space-y-3">
+                                <label class="flex items-center gap-3 p-3 border border-gray-200 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
+                                    <input type="checkbox" value="land" class="shipping-method w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary focus:ring-2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-truck text-orange-600"></i>
+                                        <span>شحن بري</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 border border-gray-200 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
+                                    <input type="checkbox" value="air" class="shipping-method w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary focus:ring-2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-plane text-blue-600"></i>
+                                        <span>شحن جوي</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 border border-gray-200 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
+                                    <input type="checkbox" value="sea" class="shipping-method w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary focus:ring-2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-ship text-purple-600"></i>
+                                        <span>شحن بحري</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chinese Sites Details -->
+                    <div id="chineseSitesDetails" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">اسم الموقع *</label>
+                            <input id="siteName" type="text" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="مثال: Alibaba, Taobao, 1688">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-3">طريقة الشحن * (يمكن اختيار أكثر من واحدة)</label>
+                            <div class="space-y-3">
+                                <label class="flex items-center gap-3 p-3 border border-gray-200 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
+                                    <input type="checkbox" value="land" class="chinese-method w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary focus:ring-2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-truck text-orange-600"></i>
+                                        <span>شحن بري</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 border border-gray-200 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
+                                    <input type="checkbox" value="air" class="chinese-method w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary focus:ring-2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-plane text-blue-600"></i>
+                                        <span>شحن جوي</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 border border-gray-200 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
+                                    <input type="checkbox" value="sea" class="chinese-method w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary focus:ring-2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-ship text-purple-600"></i>
+                                        <span>شحن بحري</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Other Activities Message -->
+                    <div id="otherActivityMessage" class="hidden">
+                        <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-info-circle text-blue-600 dark:text-blue-400 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-blue-900 dark:text-blue-100 mb-1">معلومات إضافية</h4>
+                                    <p class="text-sm text-blue-700 dark:text-blue-300">يمكنك الانتقال للخطوة التالية مباشرة. سنتواصل معك لمعرفة تفاصيل الخدمات بشكل أكثر دقة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Documents -->
+            <div class="form-step" data-step="3">
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                        <i class="fas fa-file-upload text-primary"></i>
+                        المستندات الرسمية
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Commercial Register -->
+                        <div>
+                            <label class="block text-sm font-medium mb-2">رقم السجل التجاري *</label>
+                            <input id="commercialRegisterNumber" type="text" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent mb-3" placeholder="أدخل رقم السجل التجاري">
+                            
+                            <div class="file-upload-area" onclick="document.getElementById('commercialRegisterFile').click()">
+                                <input type="file" id="commercialRegisterFile" class="hidden" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFileUpload(this, 'commercialRegisterFileName')">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-1">اضغط لرفع ملف السجل التجاري *</p>
+                                <p class="text-xs text-gray-500">PDF, JPG, PNG (حد أقصى 5MB)</p>
+                                <p id="commercialRegisterFileName" class="text-sm text-green-600 mt-2 hidden"></p>
+                            </div>
+                        </div>
+
+                        <!-- Tax Card -->
+                        <div>
+                            <label class="block text-sm font-medium mb-2">رقم البطاقة الضريبية *</label>
+                            <input id="taxCardNumber" type="text" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent mb-3" placeholder="أدخل رقم البطاقة الضريبية">
+                            
+                            <div class="file-upload-area" onclick="document.getElementById('taxCardFile').click()">
+                                <input type="file" id="taxCardFile" class="hidden" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFileUpload(this, 'taxCardFileName')">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-1">اضغط لرفع ملف البطاقة الضريبية *</p>
+                                <p class="text-xs text-gray-500">PDF, JPG, PNG (حد أقصى 5MB)</p>
+                                <p id="taxCardFileName" class="text-sm text-green-600 mt-2 hidden"></p>
+                            </div>
+                        </div>
+
+                        <!-- Business License (Optional) -->
+                        <div>
+                            <label class="block text-sm font-medium mb-2">رخصة مزاولة النشاط (اختياري)</label>
+                            
+                            <div class="file-upload-area" onclick="document.getElementById('businessLicenseFile').click()">
+                                <input type="file" id="businessLicenseFile" class="hidden" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFileUpload(this, 'businessLicenseFileName')">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-1">اضغط لرفع رخصة مزاولة النشاط</p>
+                                <p class="text-xs text-gray-500">PDF, JPG, PNG (حد أقصى 5MB)</p>
+                                <p id="businessLicenseFileName" class="text-sm text-green-600 mt-2 hidden"></p>
+                            </div>
+                        </div>
+
+                        <!-- Additional Documents (Optional) -->
+                        <div>
+                            <label class="block text-sm font-medium mb-2">مستندات إضافية (اختياري)</label>
+                            
+                            <div class="file-upload-area" onclick="document.getElementById('additionalDocsFile').click()">
+                                <input type="file" id="additionalDocsFile" class="hidden" accept=".pdf,.jpg,.jpeg,.png" multiple onchange="handleMultipleFiles(this, 'additionalDocsFileName')">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-1">اضغط لرفع مستندات إضافية</p>
+                                <p class="text-xs text-gray-500">يمكن رفع أكثر من ملف - PDF, JPG, PNG</p>
+                                <div id="additionalDocsFileName" class="text-sm text-green-600 mt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Notes & Submit -->
+            <div class="form-step" data-step="4">
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                        <i class="fas fa-check-circle text-primary"></i>
+                        ملاحظات وإرسال
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">هل ترغب في إضافة أي تفاصيل؟</label>
+                            <textarea id="additionalNotes" rows="5" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-base focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="أي ملاحظات أو تفاصيل إضافية تود إضافتها..."></textarea>
+                        </div>
+
+                        <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-info-circle text-green-600 dark:text-green-400 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-green-900 dark:text-green-100 mb-1">قبل الإرسال</h4>
+                                    <ul class="text-sm text-green-700 dark:text-green-300 space-y-1">
+                                        <li>• تأكد من صحة جميع البيانات المدخلة</li>
+                                        <li>• تأكد من رفع المستندات المطلوبة</li>
+                                        <li>• سيتم مراجعة طلبكم خلال 48 ساعة عمل</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex justify-between items-center pt-6">
+                <button type="button" id="prevBtn" onclick="prevStep()" class="px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors hidden btn-bounce">
+                    <i class="fas fa-arrow-right ml-2"></i>
+                    السابق
+                </button>
+                
+                <div class="flex gap-3 mr-auto">
+                    <button type="button" onclick="clearForm()" class="px-6 py-3 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors btn-bounce">
+                        <i class="fas fa-trash ml-2"></i>
+                        مسح
+                    </button>
+                    
+                    <button type="button" onclick="saveDraft()" class="px-6 py-3 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition-colors btn-bounce">
+                        <i class="fas fa-save ml-2"></i>
+                        حفظ كمسودة
+                    </button>
+                    
+                    <button type="button" id="nextBtn" onclick="nextStep()" class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors btn-bounce">
+                        التالي
+                        <i class="fas fa-arrow-left mr-2"></i>
+                    </button>
+                    
+                    <button type="button" id="submitBtn" onclick="submitForm()" class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors hidden btn-bounce">
+                        <i class="fas fa-paper-plane ml-2"></i>
+                        إرسال الطلب
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+
+<!-- Success Modal -->
+<div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg max-w-md w-full mx-4 text-center fade-in">
+        <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center text-green-600 dark:text-green-400 text-3xl mx-auto mb-4">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3 text-green-900 dark:text-green-100">شكراً لتقديم طلبكم</h3>
+        <p class="text-gray-600 dark:text-gray-400 mb-6">سيتم مراجعة بياناتكم والتواصل معكم خلال 48 ساعة عمل.</p>
+        <button onclick="closeSuccessModal()" class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors btn-bounce">
+            موافق
+        </button>
+    </div>
+</div>
+
+<!-- Error Modal -->
+<div id="errorModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg max-w-sm w-full mx-4 text-center">
+        <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center text-red-600 dark:text-red-400 text-2xl mx-auto mb-4">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">تنبيه</h3>
+        <div id="errorMessage" class="text-gray-600 dark:text-gray-400 mb-4"></div>
+        <button onclick="closeErrorModal()" class="px-6 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors btn-bounce">
+            موافق
+        </button>
+    </div>
+</div>
+
+<script>
+    let currentStep = 1;
+    let formData = {};
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+        loadDraft();
+        
+        // Dark mode toggle
+        document.getElementById('darkModeToggle').addEventListener('click', function() {
+            document.documentElement.classList.toggle('dark');
+        });
+        
+        // Check system dark mode preference
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+    });
+
+    // Activity Change Handler
+    function handleActivityChange() {
+        const activity = document.getElementById('mainActivity').value;
+        const otherDiv = document.getElementById('otherActivityDiv');
+        
+        // Hide "other" field by default
+        otherDiv.classList.add('hidden');
+        
+        if (activity === 'other') {
+            otherDiv.classList.remove('hidden');
+        }
+    }
+
+    // Update services section based on activity
+    function updateServicesSection() {
+        const activity = document.getElementById('mainActivity').value;
+        
+        // Hide all service sections
+        document.getElementById('localShippingDetails').classList.add('hidden');
+        document.getElementById('internationalShippingDetails').classList.add('hidden');
+        document.getElementById('chineseSitesDetails').classList.add('hidden');
+        document.getElementById('otherActivityMessage').classList.add('hidden');
+        
+        // Show relevant section
+        if (activity === 'local') {
+            document.getElementById('localShippingDetails').classList.remove('hidden');
+        } else if (activity === 'international') {
+            document.getElementById('internationalShippingDetails').classList.remove('hidden');
+        } else if (activity === 'chinese') {
+            document.getElementById('chineseSitesDetails').classList.remove('hidden');
+        } else if (activity === 'customs' || activity === 'shein' || activity === 'other') {
+            document.getElementById('otherActivityMessage').classList.remove('hidden');
+        }
+    }
+
+    // File Upload Handler
+    function handleFileUpload(input, displayId) {
+        const file = input.files[0];
+        const displayElement = document.getElementById(displayId);
+        const uploadArea = input.closest('.file-upload-area');
+        
+        if (file) {
+            if (file.size > 5 * 1024 * 1024) {
+                showError('حجم الملف كبير جداً. الحد الأقصى 5MB');
+                input.value = '';
+                return;
+            }
+            
+            displayElement.textContent = `✓ ${file.name}`;
+            displayElement.classList.remove('hidden');
+            uploadArea.classList.add('file-uploaded');
+        }
+    }
+
+    // Multiple Files Handler
+    function handleMultipleFiles(input, displayId) {
+        const files = input.files;
+        const displayElement = document.getElementById(displayId);
+        const uploadArea = input.closest('.file-upload-area');
+        
+        if (files.length > 0) {
+            let html = '';
+            let totalSize = 0;
+            
+            for (let i = 0; i < files.length; i++) {
+                totalSize += files[i].size;
+                html += `<div class="text-right">✓ ${files[i].name}</div>`;
+            }
+            
+            if (totalSize > 10 * 1024 * 1024) {
+                showError('الحجم الإجمالي للملفات كبير جداً. الحد الأقصى 10MB');
+                input.value = '';
+                return;
+            }
+            
+            displayElement.innerHTML = html;
+            uploadArea.classList.add('file-uploaded');
+        }
+    }
+
+    // Navigation Functions
+    function nextStep() {
+        if (validateStep(currentStep)) {
+            saveCurrentStepData();
+            
+            if (currentStep === 1) {
+                updateServicesSection();
+            }
+            
+            if (currentStep < 4) {
+                currentStep++;
+                updateStepDisplay();
+            }
+        }
+    }
+
+    function prevStep() {
+        if (currentStep > 1) {
+            currentStep--;
+            updateStepDisplay();
+        }
+    }
+
+    function updateStepDisplay() {
+        // Hide all steps
+        document.querySelectorAll('.form-step').forEach(step => {
+            step.classList.remove('active');
+        });
+        
+        // Show current step
+        document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.add('active');
+        
+        // Update progress bar
+        const progress = (currentStep / 4) * 100;
+        document.getElementById('progressBar').style.width = `${progress}%`;
+        
+        // Update step indicators
+        document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+            const stepNumber = index + 1;
+            const circle = indicator.querySelector('div');
+            
+            if (stepNumber <= currentStep) {
+                circle.classList.remove('bg-gray-300', 'dark:bg-gray-600', 'text-gray-500');
+                circle.classList.add('bg-primary', 'text-white');
+                indicator.classList.add('completed');
+            } else {
+                circle.classList.add('bg-gray-300', 'dark:bg-gray-600', 'text-gray-500');
+                circle.classList.remove('bg-primary', 'text-white');
+                indicator.classList.remove('completed');
+            }
+        });
+        
+        // Update navigation buttons
+        document.getElementById('prevBtn').classList.toggle('hidden', currentStep === 1);
+        document.getElementById('nextBtn').classList.toggle('hidden', currentStep === 4);
+        document.getElementById('submitBtn').classList.toggle('hidden', currentStep !== 4);
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Validation
+    function validateStep(step) {
+        switch(step) {
+            case 1:
+                const companyName = document.getElementById('companyName').value.trim();
+                const representativeName = document.getElementById('representativeName').value.trim();
+                const phoneNumber = document.getElementById('phoneNumber').value.trim();
+                const whatsappNumber = document.getElementById('whatsappNumber').value.trim();
+                const headquarterAddress = document.getElementById('headquarterAddress').value.trim();
+                const mainActivity = document.getElementById('mainActivity').value;
+                
+                if (!companyName || !representativeName || !phoneNumber || !whatsappNumber || !headquarterAddress || !mainActivity) {
+                    showError('يرجى إكمال جميع الحقول المطلوبة في الخطوة الأولى');
+                    return false;
+                }
+                
+                if (mainActivity === 'other' && !document.getElementById('otherActivity').value.trim()) {
+                    showError('يرجى تحديد النشاط الآخر');
+                    return false;
+                }
+                break;
+                
+            case 2:
+                const activity = document.getElementById('mainActivity').value;
+                
+                if (activity === 'local') {
+                    const governorates = document.getElementById('governorates').value.trim();
+                    if (!governorates) {
+                        showError('يرجى إدخال المحافظات التي تخدمها الشركة');
+                        return false;
+                    }
+                } else if (activity === 'international') {
+                    const checkedMethods = document.querySelectorAll('.shipping-method:checked');
+                    if (checkedMethods.length === 0) {
+                        showError('يرجى اختيار طريقة شحن واحدة على الأقل');
+                        return false;
+                    }
+                } else if (activity === 'chinese') {
+                    const siteName = document.getElementById('siteName').value.trim();
+                    const checkedMethods = document.querySelectorAll('.chinese-method:checked');
+                    
+                    if (!siteName) {
+                        showError('يرجى إدخال اسم الموقع');
+                        return false;
+                    }
+                    if (checkedMethods.length === 0) {
+                        showError('يرجى اختيار طريقة شحن واحدة على الأقل');
+                        return false;
+                    }
+                }
+                break;
+                
+            case 3:
+                const commercialRegNumber = document.getElementById('commercialRegisterNumber').value.trim();
+                const taxCardNumber = document.getElementById('taxCardNumber').value.trim();
+                const commercialRegFile = document.getElementById('commercialRegisterFile').files[0];
+                const taxCardFile = document.getElementById('taxCardFile').files[0];
+                
+                if (!commercialRegNumber || !taxCardNumber) {
+                    showError('يرجى إدخال أرقام السجل التجاري والبطاقة الضريبية');
+                    return false;
+                }
+                
+                if (!commercialRegFile || !taxCardFile) {
+                    showError('يرجى رفع ملفات السجل التجاري والبطاقة الضريبية');
+                    return false;
+                }
+                break;
+        }
+        
+        return true;
+    }
+
+    // Save Current Step Data
+    function saveCurrentStepData() {
+        switch(currentStep) {
+            case 1:
+                formData.companyName = document.getElementById('companyName').value;
+                formData.representativeName = document.getElementById('representativeName').value;
+                formData.phoneCode = document.getElementById('phoneCode').value;
+                formData.phoneNumber = document.getElementById('phoneNumber').value;
+                formData.whatsappCode = document.getElementById('whatsappCode').value;
+                formData.whatsappNumber = document.getElementById('whatsappNumber').value;
+                formData.headquarterAddress = document.getElementById('headquarterAddress').value;
+                formData.mainActivity = document.getElementById('mainActivity').value;
+                formData.otherActivity = document.getElementById('otherActivity').value;
+                break;
+                
+            case 2:
+                const activity = document.getElementById('mainActivity').value;
+                
+                if (activity === 'local') {
+                    formData.governorates = document.getElementById('governorates').value;
+                } else if (activity === 'international') {
+                    formData.shippingMethods = Array.from(document.querySelectorAll('.shipping-method:checked')).map(cb => cb.value);
+                } else if (activity === 'chinese') {
+                    formData.siteName = document.getElementById('siteName').value;
+                    formData.chineseMethods = Array.from(document.querySelectorAll('.chinese-method:checked')).map(cb => cb.value);
+                }
+                break;
+                
+            case 3:
+                formData.commercialRegisterNumber = document.getElementById('commercialRegisterNumber').value;
+                formData.taxCardNumber = document.getElementById('taxCardNumber').value;
+                break;
+                
+            case 4:
+                formData.additionalNotes = document.getElementById('additionalNotes').value;
+                break;
+        }
+    }
+
+    // Form Actions
+    function saveDraft() {
+        saveCurrentStepData();
+        formData.currentStep = currentStep;
+        formData.savedAt = new Date().toISOString();
+        
+        localStorage.setItem('mirhal_partner_draft', JSON.stringify(formData));
+        
+        showError('تم حفظ المسودة بنجاح');
+        setTimeout(() => closeErrorModal(), 1500);
+    }
+
+    function loadDraft() {
+        const draft = localStorage.getItem('mirhal_partner_draft');
+        if (draft) {
+            formData = JSON.parse(draft);
+            
+            // Load Step 1 data
+            if (formData.companyName) document.getElementById('companyName').value = formData.companyName;
+            if (formData.representativeName) document.getElementById('representativeName').value = formData.representativeName;
+            if (formData.phoneCode) document.getElementById('phoneCode').value = formData.phoneCode;
+            if (formData.phoneNumber) document.getElementById('phoneNumber').value = formData.phoneNumber;
+            if (formData.whatsappCode) document.getElementById('whatsappCode').value = formData.whatsappCode;
+            if (formData.whatsappNumber) document.getElementById('whatsappNumber').value = formData.whatsappNumber;
+            if (formData.headquarterAddress) document.getElementById('headquarterAddress').value = formData.headquarterAddress;
+            if (formData.mainActivity) document.getElementById('mainActivity').value = formData.mainActivity;
+            if (formData.otherActivity) document.getElementById('otherActivity').value = formData.otherActivity;
+            
+            // Load Step 2 data
+            if (formData.governorates) document.getElementById('governorates').value = formData.governorates;
+            if (formData.siteName) document.getElementById('siteName').value = formData.siteName;
+            
+            // Load Step 3 data
+            if (formData.commercialRegisterNumber) document.getElementById('commercialRegisterNumber').value = formData.commercialRegisterNumber;
+            if (formData.taxCardNumber) document.getElementById('taxCardNumber').value = formData.taxCardNumber;
+            
+            // Load Step 4 data
+            if (formData.additionalNotes) document.getElementById('additionalNotes').value = formData.additionalNotes;
+        }
+    }
+
+    function clearForm() {
+        if (confirm('هل أنت متأكد من مسح جميع البيانات؟')) {
+            document.getElementById('partnerForm').reset();
+            formData = {};
+            localStorage.removeItem('mirhal_partner_draft');
+            currentStep = 1;
+            updateStepDisplay();
+            
+            // Reset file upload areas
+            document.querySelectorAll('.file-upload-area').forEach(area => {
+                area.classList.remove('file-uploaded');
+            });
+            document.querySelectorAll('[id$="FileName"]').forEach(el => {
+                el.textContent = '';
+                el.classList.add('hidden');
+            });
+            
+            showError('تم مسح النموذج بنجاح');
+            setTimeout(() => closeErrorModal(), 1500);
+        }
+    }
+
+    function submitForm() {
+  if (!validateStep(4)) return;
+
+  saveCurrentStepData();
+
+  const formEl = document.getElementById("partnerForm");
+  const formDataToSend = new FormData(formEl);
+
+  // نحط البيانات اللي خزّناها في formData (لو مش موجودة كـ inputs)
+  formDataToSend.set("companyName", formData.companyName || "");
+  formDataToSend.set("representativeName", formData.representativeName || "");
+  formDataToSend.set("phoneCode", formData.phoneCode || "");
+  formDataToSend.set("phoneNumber", formData.phoneNumber || "");
+  formDataToSend.set("whatsappCode", formData.whatsappCode || "");
+  formDataToSend.set("whatsappNumber", formData.whatsappNumber || "");
+  formDataToSend.set("headquarterAddress", formData.headquarterAddress || "");
+  formDataToSend.set("mainActivity", formData.mainActivity || "");
+  formDataToSend.set("otherActivity", formData.otherActivity || "");
+  formDataToSend.set("governorates", formData.governorates || "");
+  formDataToSend.set(
+    "shippingMethods",
+    (formData.shippingMethods || []).join(",")
+  );
+  formDataToSend.set("siteName", formData.siteName || "");
+  formDataToSend.set(
+    "chineseMethods",
+    (formData.chineseMethods || []).join(",")
+  );
+  formDataToSend.set(
+    "commercialRegisterNumber",
+    formData.commercialRegisterNumber || ""
+  );
+  formDataToSend.set("taxCardNumber", formData.taxCardNumber || "");
+  formDataToSend.set("additionalNotes", formData.additionalNotes || "");
+
+  fetch("/api/partner/register", {
+    method: "POST",
+    body: formDataToSend,
+  })
+    .then((res) => res.json())
+    .then((data) => {
+      if (!data || data.error) {
+        showError(data.message || "حدث خطأ أثناء إرسال الطلب");
+        return;
+      }
+
+      // إظهار مودال النجاح
+      document.getElementById("successModal").classList.remove("hidden");
+      // مسح المسودة
+      localStorage.removeItem("mirhal_partner_draft");
+    })
+    .catch((err) => {
+      console.error(err);
+      showError("حدث خطأ أثناء الاتصال بالسيرفر");
+    });
+}
+
+</script>
+```
+
+</body>
+</html>

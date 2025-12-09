@@ -1,0 +1,49 @@
+version: "3.9"
+
+services:
+  frontend:
+    build: ./frontend
+    container_name: react_frontend
+    restart: always
+    ports:
+      - "3000:80"
+
+  adminpanel:
+    build: ./frontend-admin
+    container_name: admin_panel
+    restart: always
+    ports:
+      - "3001:80"
+
+  backend:
+    build: ./backend
+    container_name: node_backend
+    restart: always
+    depends_on:
+      - mongo
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/mirhalgo
+    ports:
+      - "5000:5000"
+
+  mongo:
+    image: mongo:6
+    container_name: mirhalgo_mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./mongodb:/data/db
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx_proxy
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - adminpanel
+      - backend
+    restart: always
